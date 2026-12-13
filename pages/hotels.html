@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Отели Казахстана — Qonaq</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+</head>
+
+<body class="catalog-luxury-page">
+
+    <!-- ======================================
+         HEADER
+    ======================================= -->
+
+    <header class="header">
+
+        <div class="container nav">
+
+            <a href="../index.html" class="logo">
+                qonaq<span>.</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="../index.html">Главная</a>
+                <a href="hotels.html">Отели</a>
+                <a href="../index.html#destinations">Направления</a>
+                <a href="../index.html#about">О нас</a>
+                <a href="account.html">Мой аккаунт</a>
+            </nav>
+
+            <a href="../index.html" class="btn btn-outline">
+                На главную
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         MAIN
+    ======================================= -->
+
+    <main class="catalog-page">
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="catalog-heading container">
+
+            <span class="section-label">
+                КОЛЛЕКЦИЯ QONAQ
+            </span>
+
+            <h1>
+                Найди своё место<br>
+                для отдыха.
+            </h1>
+
+            <p>
+                Открой интересные места для проживания
+                и путешествуй по Казахстану.
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             SEARCH SECTION
+        ======================================= -->
+
+        <section class="catalog-search container">
+
+
+            <!-- DESTINATION -->
+
+            <div class="catalog-search-field">
+
+                <label for="catalogCity">
+                    Направление
+                </label>
+
+                <input
+                    type="text"
+                    id="catalogCity"
+                    placeholder="Например, Алматы"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- CHECK-IN DATE -->
+
+            <div class="catalog-search-field catalog-date-field">
+
+                <label for="catalogCheckin">
+                    Заезд
+                </label>
+
+                <button
+                    type="button"
+                    class="catalog-date-trigger"
+                    id="catalogCheckinTrigger"
+                    aria-label="Выбрать дату заезда"
+                >
+
+                    <span id="catalogCheckinText">
+                        Выберите дату
+                    </span>
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </button>
+
+                <input
+                    type="hidden"
+                    id="catalogCheckin"
+                >
+
+            </div>
+
+
+            <!-- CHECK-OUT DATE -->
+
+            <div class="catalog-search-field catalog-date-field">
+
+                <label for="catalogCheckout">
+                    Выезд
+                </label>
+
+                <button
+                    type="button"
+                    class="catalog-date-trigger"
+                    id="catalogCheckoutTrigger"
+                    aria-label="Выбрать дату выезда"
+                >
+
+                    <span id="catalogCheckoutText">
+                        Выберите дату
+                    </span>
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </button>
+
+                <input
+                    type="hidden"
+                    id="catalogCheckout"
+                >
+
+            </div>
+
+
+            <!-- GUESTS -->
+
+            <div class="catalog-search-field">
+
+                <label for="catalogGuests">
+                    Гости
+                </label>
+
+                <select id="catalogGuests">
+
+                    <option value="1">
+                        1 гость
+                    </option>
+
+                    <option value="2" selected>
+                        2 гостя
+                    </option>
+
+                    <option value="3">
+                        3 гостя
+                    </option>
+
+                    <option value="4">
+                        4 гостя
+                    </option>
+
+                    <option value="5">
+                        5 гостей
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SEARCH BUTTON -->
+
+            <button
+                class="btn btn-primary"
+                id="catalogSearch"
+                type="button"
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Найти
+
+            </button>
+
+        </section>
+
+
+        <!-- ======================================
+             CATALOG CONTENT
+        ======================================= -->
+
+        <section class="catalog-content container">
+
+
+            <!-- CATALOG TOP -->
+
+            <div class="catalog-top">
+
+                <div>
+
+                    <span class="section-label">
+                        ВЫБИРАЙ СВОЁ
+                    </span>
+
+                    <h2>
+                        Места для проживания
+                    </h2>
+
+                    <p id="resultsCount">
+                        Загрузка вариантов...
+                    </p>
+
+                </div>
+
+
+                <!-- SORTING -->
+
+                <div class="sort-box">
+
+                    <label for="sortHotels">
+                        Сортировка:
+                    </label>
+
+                    <select id="sortHotels">
+
+                        <option value="recommended">
+                            Рекомендуемые
+                        </option>
+
+                        <option value="price-low">
+                            Сначала дешевле
+                        </option>
+
+                        <option value="price-high">
+                            Сначала дороже
+                        </option>
+
+                        <option value="rating">
+                            По рейтингу
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 FILTERS AND HOTEL CARDS
+            ======================================= -->
+
+            <div class="catalog-layout">
+
+
+                <!-- FILTER SIDEBAR -->
+
+                <aside class="catalog-filters">
+
+                    <h3>
+                        Фильтры
+                    </h3>
+
+
+                    <!-- REGION FILTER -->
+
+                    <div class="filter-group">
+
+                        <label for="filterRegion">
+                            Область / регион
+                        </label>
+
+                        <select id="filterRegion">
+
+                            <option value="all">
+                                Все области
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CITY FILTER -->
+
+                    <div class="filter-group">
+
+                        <label for="filterCity">
+                            Город / направление
+                        </label>
+
+                        <select id="filterCity">
+
+                            <option value="all">
+                                Все города
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PRICE FILTER -->
+
+                    <div class="filter-group">
+
+                        <label for="maxPrice">
+                            Максимальная цена за ночь
+                        </label>
+
+                        <input
+                            type="range"
+                            id="maxPrice"
+                            min="10000"
+                            max="150000"
+                            step="5000"
+                            value="150000"
+                        >
+
+                        <p id="priceValue">
+                            150 000 ₸
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESET FILTERS -->
+
+                    <button
+                        class="filter-reset"
+                        id="resetFilters"
+                        type="button"
+                    >
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Сбросить фильтры
+
+                    </button>
+
+                </aside>
+
+
+                <!-- HOTEL GRID -->
+
+                <div
+                    class="hotel-grid"
+                    id="hotelGrid"
+                >
+
+                    <!--
+                        Карточки отелей автоматически
+                        создаются через hotel-data.js
+                        и hotels.js.
+                    -->
+
+                </div>
+
+            </div>
+
+
+            <!-- NO RESULTS -->
+
+            <p
+                class="no-results"
+                id="noResults"
+                hidden
+            >
+
+                По вашему запросу ничего не найдено.
+
+                Попробуйте изменить параметры поиска.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                qonaq<span>.</span>
+            </a>
+
+            <p>
+                Открывай Казахстан. Создавай свои истории.
+            </p>
+
+            <span>
+                © 2026 Qonaq. All rights reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <!-- Visual effects -->
+    <script src="../js/qonaq-effects.js"></script>
+
+    <!-- Hotel database -->
+    <script src="../js/hotel-data.js"></script>
+
+    <!-- Catalog logic -->
+    <script src="../js/hotels.js"></script>
+
+    <!-- Custom catalog calendar -->
+    <script src="../js/catalog-date-picker.js"></script>
+
+    <!-- Favorites -->
+    <script src="../js/favorites.js"></script>
+
+</body>
+</html>

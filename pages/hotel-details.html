@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель — Qonaq</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="hotel-details-luxury">
+
+    <!-- HEADER -->
+    <header class="header details-luxury-header">
+        <div class="container nav">
+            <a href="../index.html" class="logo">qonaq<span>.</span></a>
+
+            <nav class="nav-links">
+                <a href="../index.html">Главная</a>
+                <a href="hotels.html">Отели</a>
+                <a href="../index.html#destinations">Направления</a>
+                <a href="../index.html#about">О нас</a>
+                <a href="account.html">Мой аккаунт</a>
+            </nav>
+
+            <a href="hotels.html" class="btn btn-outline">Все отели</a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="hotel-details-page">
+        <section class="details-container">
+
+            <a href="hotels.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Вернуться к каталогу
+            </a>
+
+            <!-- HOTEL HEADING -->
+            <div class="details-heading">
+                <div class="details-title-block">
+                    <span class="section-label" id="detailCategory">
+                        ПРОЖИВАНИЕ В КАЗАХСТАНЕ
+                    </span>
+
+                    <h1 id="detailName">Загрузка...</h1>
+
+                    <p class="details-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="detailCity"></span>
+                        <span class="location-separator">·</span>
+                        <span id="detailAddress"></span>
+                    </p>
+                </div>
+
+                <div class="details-rating">
+                    <div class="rating-icon">★</div>
+                    <div>
+                        <strong id="detailRating">0.0</strong>
+                        <small>Оценка гостей</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO GALLERY -->
+            <div class="details-gallery" id="detailsGallery">
+
+                <button class="gallery-main gallery-open"
+                        type="button"
+                        data-photo-index="0"
+                        aria-label="Открыть главную фотографию">
+
+                    <img id="mainPhoto" src="" alt="Фото отеля">
+
+                    <span class="gallery-view-label">
+                        <i class="fa-solid fa-expand"></i>
+                        Смотреть фотографии
+                    </span>
+                </button>
+
+                <div class="gallery-side">
+
+                    <button class="gallery-secondary gallery-open"
+                            type="button"
+                            data-photo-index="1"
+                            aria-label="Открыть вторую фотографию">
+                        <img id="photoTwo" src="" alt="Интерьер отеля">
+                    </button>
+
+                    <button class="gallery-secondary gallery-open"
+                            type="button"
+                            data-photo-index="2"
+                            aria-label="Открыть третью фотографию">
+                        <img id="photoThree" src="" alt="Территория отеля">
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- DETAILS CONTENT -->
+            <div class="details-layout">
+
+                <section class="details-main">
+
+                    <!-- DESCRIPTION -->
+                    <div class="details-section details-description-section">
+                        <span class="section-label">ОБ ОТЕЛЕ</span>
+
+                        <h2>Место, где начинается отдых.</h2>
+
+                        <p id="detailDescription" class="detail-description"></p>
+
+                        <div class="details-highlights">
+                            <div class="details-highlight">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Удобное расположение</span>
+                            </div>
+
+                            <div class="details-highlight">
+                                <i class="fa-solid fa-star"></i>
+                                <span>Комфортное проживание</span>
+                            </div>
+
+                            <div class="details-highlight">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>Впечатления с Qonaq</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AMENITIES -->
+                    <div class="details-section">
+                        <span class="section-label">УДОБСТВА</span>
+
+                        <h2>Всё для вашего комфорта.</h2>
+
+                        <p class="details-section-description">
+                            Услуги и удобства, предусмотренные в этом объекте.
+                        </p>
+
+                        <div class="amenities-grid" id="amenitiesList"></div>
+                    </div>
+
+                    <!-- REVIEWS -->
+                    <div class="details-section reviews-section" id="reviews">
+
+                        <span class="section-label">
+                            МНЕНИЯ ПУТЕШЕСТВЕННИКОВ
+                        </span>
+
+                        <h2>Отзывы гостей.</h2>
+
+                        <div class="reviews-summary">
+                            <div class="reviews-average">
+                                <strong id="reviewsAverage">0.0</strong>
+
+                                <span class="review-stars" id="reviewsAverageStars">
+                                    ☆☆☆☆☆
+                                </span>
+
+                                <p id="reviewsCount">Пока нет отзывов</p>
+                            </div>
+
+                            <div class="reviews-scale">
+                                <span>Средняя оценка пользователей из 5</span>
+                            </div>
+                        </div>
+
+                        <!-- REVIEW FORM -->
+                        <div class="review-form-card">
+
+                            <h3 id="reviewFormTitle">
+                                Поделитесь впечатлениями
+                            </h3>
+
+                            <p>
+                                Расскажите другим путешественникам о своём опыте.
+                            </p>
+
+                            <form id="reviewForm">
+
+                                <!-- STAR RATING -->
+                                <div class="booking-input review-rating-field">
+                                    <label>Ваша оценка</label>
+
+                                    <input type="hidden" id="reviewRating" value="5">
+
+                                    <div class="rating-stars-picker"
+                                         id="ratingStarsPicker"
+                                         role="group"
+                                         aria-label="Выберите оценку от 1 до 5">
+
+                                        <button type="button"
+                                                class="rating-star"
+                                                data-rating="1"
+                                                aria-label="1 звезда"
+                                                aria-pressed="false">★</button>
+
+                                        <button type="button"
+                                                class="rating-star"
+                                                data-rating="2"
+                                                aria-label="2 звезды"
+                                                aria-pressed="false">★</button>
+
+                                        <button type="button"
+                                                class="rating-star"
+                                                data-rating="3"
+                                                aria-label="3 звезды"
+                                                aria-pressed="false">★</button>
+
+                                        <button type="button"
+                                                class="rating-star"
+                                                data-rating="4"
+                                                aria-label="4 звезды"
+                                                aria-pressed="false">★</button>
+
+                                        <button type="button"
+                                                class="rating-star"
+                                                data-rating="5"
+                                                aria-label="5 звёзд"
+                                                aria-pressed="true">★</button>
+
+                                    </div>
+
+                                    <span class="rating-description" id="ratingDescription">
+                                        Отлично
+                                    </span>
+                                </div>
+
+                                <!-- REVIEW TEXT -->
+                                <div class="booking-input review-text-field">
+                                    <label for="reviewText">Ваш отзыв</label>
+
+                                    <textarea
+                                        id="reviewText"
+                                        maxlength="1000"
+                                        rows="6"
+                                        placeholder="Расскажите о своём проживании, впечатлениях и качестве обслуживания..."
+                                        required></textarea>
+
+                                    <div id="reviewCounter">
+                                        0 / 1000 символов
+                                    </div>
+                                </div>
+
+                                <p id="reviewMessage"
+                                   class="review-message"
+                                   role="status"
+                                   aria-live="polite"></p>
+
+                                <div class="review-form-actions">
+
+                                    <button type="submit"
+                                            class="btn btn-primary"
+                                            id="reviewSubmit">
+                                        Опубликовать отзыв
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+
+                                    <button type="button"
+                                            class="review-cancel"
+                                            id="cancelReview"
+                                            hidden>
+                                        Отменить редактирование
+                                    </button>
+
+                                </div>
+                            </form>
+
+                            <p class="review-login-note" id="reviewLoginNote" hidden>
+                                Чтобы оставить отзыв, необходимо
+                                <a href="login.html">войти в аккаунт</a>.
+                            </p>
+                        </div>
+
+                        <!-- REVIEWS LIST -->
+                        <div class="reviews-list-heading">
+                            <h3>Отзывы путешественников</h3>
+                            <span id="reviewsListCount">0 отзывов</span>
+                        </div>
+
+                        <div id="reviewsList" class="reviews-list"></div>
+
+                    </div>
+                </section>
+
+                <!-- BOOKING CARD -->
+                <aside class="booking-card">
+
+                    <div class="booking-card-top">
+                        <span class="section-label">ВАШЕ ПРОЖИВАНИЕ</span>
+                        <span class="booking-demo-badge">DEMO</span>
+                    </div>
+
+                    <div class="booking-price">
+                        <strong id="detailPrice">0 ₸</strong>
+                        <span>/ ночь</span>
+                    </div>
+
+                    <p class="booking-card-description">
+                        Выберите даты поездки, чтобы рассчитать стоимость проживания.
+                    </p>
+
+                    <!-- CHECK-IN -->
+                    <div class="booking-input date-booking-field">
+
+                        <label for="checkinDisplay">
+                            <i class="fa-regular fa-calendar"></i>
+                            Заезд
+                        </label>
+
+                        <button type="button"
+                                class="date-picker-trigger"
+                                id="checkinDisplay">
+
+                            <span id="checkinDisplayText">Выберите дату</span>
+                            <i class="fa-regular fa-calendar"></i>
+                        </button>
+
+                        <input type="hidden" id="detailCheckin">
+
+                    </div>
+
+                    <!-- CHECK-OUT -->
+                    <div class="booking-input date-booking-field">
+
+                        <label for="checkoutDisplay">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Выезд
+                        </label>
+
+                        <button type="button"
+                                class="date-picker-trigger"
+                                id="checkoutDisplay">
+
+                            <span id="checkoutDisplayText">Выберите дату</span>
+                            <i class="fa-regular fa-calendar"></i>
+                        </button>
+
+                        <input type="hidden" id="detailCheckout">
+
+                    </div>
+
+                    <!-- CUSTOM CALENDAR -->
+                    <div class="qonaq-calendar-overlay"
+                         id="qonaqCalendarOverlay"
+                         hidden>
+
+                        <div class="qonaq-calendar" id="qonaqCalendar">
+
+                            <div class="calendar-header">
+
+                                <div>
+                                    <span class="calendar-caption">
+                                        ВЫБЕРИТЕ ДАТУ
+                                    </span>
+
+                                    <h3 id="calendarMonthTitle">
+                                        Декабрь 2026
+                                    </h3>
+                                </div>
+
+                                <div class="calendar-navigation">
+
+                                    <button type="button"
+                                            id="calendarPrev"
+                                            aria-label="Предыдущий месяц">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+
+                                    <button type="button"
+                                            id="calendarNext"
+                                            aria-label="Следующий месяц">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="calendar-weekdays">
+                                <span>Пн</span>
+                                <span>Вт</span>
+                                <span>Ср</span>
+                                <span>Чт</span>
+                                <span>Пт</span>
+                                <span>Сб</span>
+                                <span>Вс</span>
+                            </div>
+
+                            <div class="calendar-days" id="calendarDays"></div>
+
+                            <div class="calendar-footer">
+
+                                <button type="button" id="calendarToday">
+                                    Сегодня
+                                </button>
+
+                                <button type="button" id="calendarClear">
+                                    Очистить
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GUEST SLIDER -->
+                    <div class="booking-input guest-booking-field">
+
+                        <label for="guestSlider">
+                            <i class="fa-solid fa-users"></i>
+                            Количество гостей
+                        </label>
+
+                        <div class="guest-slider-wrapper">
+
+                            <input
+                                type="range"
+                                id="guestSlider"
+                                min="1"
+                                max="40"
+                                step="1"
+                                value="2"
+                                aria-label="Количество гостей от 1 до 40"
+                            >
+
+                            <div class="guest-slider-value">
+                                <strong id="guestCountValue">2 гостя</strong>
+                            </div>
+
+                        </div>
+
+                        <!-- Hidden value for existing booking scripts -->
+                        <input
+                            type="hidden"
+                            id="detailGuests"
+                            name="guests"
+                            value="2"
+                        >
+
+                    </div>
+
+                    <!-- PRICE CALCULATION -->
+                    <div class="booking-calculation">
+
+                        <div class="booking-total">
+                            <span>Количество ночей</span>
+                            <strong id="nightCount">—</strong>
+                        </div>
+
+                        <div class="booking-total booking-total-final">
+                            <span>Итого</span>
+                            <strong id="totalPrice">—</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- BOOK BUTTON -->
+                    <button class="btn btn-primary booking-button"
+                            id="bookNow"
+                            type="button">
+
+                        Забронировать
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                    <p class="booking-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Демонстрационный расчёт. Реальная оплата и подтверждение
+                        бронирования пока не подключены.
+                    </p>
+
+                    <div class="booking-security">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Планируйте путешествие с Qonaq</span>
+                    </div>
+
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- PHOTO LIGHTBOX -->
+    <div class="hotel-lightbox" id="hotelLightbox" aria-hidden="true">
+
+        <button class="lightbox-close"
+                id="lightboxClose"
+                type="button"
+                aria-label="Закрыть">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <button class="lightbox-arrow lightbox-prev"
+                id="lightboxPrev"
+                type="button"
+                aria-label="Предыдущее фото">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Фотография отеля">
+            <span id="lightboxCounter">1 / 3</span>
+        </div>
+
+        <button class="lightbox-arrow lightbox-next"
+                id="lightboxNext"
+                type="button"
+                aria-label="Следующее фото">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <!-- DELETE REVIEW MODAL -->
+    <div class="qonaq-confirm-overlay"
+         id="deleteReviewModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="deleteReviewTitle"
+         aria-describedby="deleteReviewDescription"
+         hidden>
+
+        <div class="qonaq-confirm-card">
+
+            <div class="qonaq-confirm-icon">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+
+            <span class="section-label">ПОДТВЕРЖДЕНИЕ</span>
+
+            <h2 id="deleteReviewTitle">Удалить отзыв?</h2>
+
+            <p id="deleteReviewDescription">
+                Вы действительно хотите удалить свой отзыв?
+                Это действие нельзя будет отменить.
+            </p>
+
+            <div class="qonaq-confirm-actions">
+
+                <button type="button"
+                        class="qonaq-confirm-cancel"
+                        id="cancelDeleteReview">
+                    Отмена
+                </button>
+
+                <button type="button"
+                        class="qonaq-confirm-delete"
+                        id="confirmDeleteReview">
+                    <i class="fa-regular fa-trash-can"></i>
+                    Удалить
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer details-luxury-footer">
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                qonaq<span>.</span>
+            </a>
+
+            <p>Открывай Казахстан. Создавай свои истории.</p>
+
+            <span>© 2026 Qonaq. All rights reserved.</span>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="../js/qonaq-effects.js"></script>
+    <script src="../js/hotel-data.js"></script>
+    <script src="../js/date-picker.js"></script>
+    <script src="../js/hotel-details.js"></script>
+    <script src="../js/reviews.js"></script>
+    <script src="../js/guest-slider.js"></script>
+
+</body>
+</html>

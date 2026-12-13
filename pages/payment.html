@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Оплата — Qonaq</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="payment-dark-page">
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="container nav">
+
+        <a href="../index.html" class="logo">
+            qonaq<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Главная</a>
+            <a href="hotels.html">Отели</a>
+            <a href="../index.html#destinations">Направления</a>
+        </nav>
+
+        <a href="hotels.html" class="btn btn-outline">
+            К отелям
+        </a>
+
+    </div>
+</header>
+
+<!-- PAYMENT PAGE -->
+
+<main class="booking-page">
+
+    <div class="booking-container">
+
+        <a href="booking.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Вернуться к бронированию
+        </a>
+
+        <div class="booking-heading">
+
+            <span class="section-label">
+                QONAQ EXPERIENCE · SECURE CHECKOUT
+            </span>
+
+            <h1>Завершите своё <em>путешествие.</em></h1>
+
+            <p>
+                Выберите способ демонстрационной оплаты и подтвердите детали поездки.
+            </p>
+
+        </div>
+
+        <div class="booking-page-layout">
+
+            <!-- PAYMENT FORM -->
+
+            <section class="booking-form-card">
+
+                <h2>Способ оплаты</h2>
+
+                <p class="booking-subtitle">
+                    Это учебная симуляция. Реальные платежи не выполняются.
+                </p>
+
+                <form id="paymentForm">
+
+                    <div class="payment-methods">
+
+                        <!-- BANK CARD -->
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="Демо-оплата картой"
+                                checked
+                            >
+
+                            <span class="payment-option-content">
+
+                                <span class="payment-option-info">
+                                    <strong>Банковская карта</strong>
+                                    <small>Visa / Mastercard · Демо</small>
+                                </span>
+
+                                <span class="payment-visual card-visual">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard"></i>
+                                </span>
+
+                            </span>
+
+                        </label>
+
+                        <!-- CARD DETAILS -->
+
+                        <div class="payment-details" id="cardDetails">
+
+                            <div class="demo-warning">
+
+                                <i class="fa-solid fa-circle-info"></i>
+
+                                Используйте только тестовые данные.
+                                Не вводите настоящие данные карты.
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label for="cardHolder">
+                                    Имя владельца карты
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cardHolder"
+                                    placeholder="Например, TEST USER"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label for="cardNumber">
+                                    Номер карты
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cardNumber"
+                                    placeholder="0000 0000 0000 0000"
+                                    maxlength="19"
+                                    inputmode="numeric"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                            <div class="card-fields-row">
+
+                                <div class="form-field">
+
+                                    <label for="cardExpiry">
+                                        Срок действия
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="cardExpiry"
+                                        placeholder="MM/YY"
+                                        maxlength="5"
+                                        autocomplete="off"
+                                    >
+
+                                </div>
+
+                                <div class="form-field">
+
+                                    <label for="cardCvv">
+                                        CVV
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="cardCvv"
+                                        placeholder="123"
+                                        maxlength="3"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- KASPI QR -->
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="Kaspi QR (демо)"
+                            >
+
+                            <span class="payment-option-content">
+
+                                <span class="payment-option-info">
+                                    <strong>Kaspi QR</strong>
+                                    <small>Оплата через QR · Демо</small>
+                                </span>
+
+                                <span class="payment-visual qr-visual">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </span>
+
+                            </span>
+
+                        </label>
+
+                        <!-- QR DETAILS -->
+
+                        <div
+                            class="payment-details qr-details"
+                            id="qrDetails"
+                            hidden
+                        >
+
+                            <div class="demo-qr">
+
+                                <i class="fa-solid fa-qrcode"></i>
+
+                                <strong>DEMO QR</strong>
+
+                                <small>Учебный QR-код</small>
+
+                            </div>
+
+                            <p class="qr-description">
+                                Это иллюстрация QR-оплаты.
+                                Отсканировать её через Kaspi
+                                и совершить реальный платёж нельзя.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SECURITY INFORMATION -->
+
+                    <div class="booking-policy">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+
+                            <strong>Демонстрационная оплата</strong>
+
+                            <p>
+                                Данные карты не отправляются и не сохраняются.
+                                Реальные банковские операции не выполняются.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary confirm-booking"
+                        id="payButton"
+                    >
+
+                        Подтвердить демо-оплату
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                    <p class="demo-payment-note">
+                        Учебный проект Qonaq.
+                        Реальное списание средств отсутствует.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- ORDER SUMMARY -->
+
+            <aside class="booking-summary">
+
+                <span class="section-label">
+                    <i class="fa-regular fa-gem"></i> ВАШ ЗАКАЗ
+                </span>
+
+                <!-- HOTEL -->
+
+                <div class="summary-hotel">
+
+                    <img
+                        id="paymentImage"
+                        src=""
+                        alt="Отель"
+                    >
+
+                    <div>
+
+                        <h3 id="paymentHotel">
+                            Загрузка...
+                        </h3>
+
+                        <p id="paymentCity"></p>
+
+                    </div>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <!-- BOOKING DETAILS -->
+
+                <div class="summary-row">
+                    <span>Номер заказа</span>
+                    <strong id="paymentOrder">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Заезд</span>
+                    <strong id="paymentCheckin">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Выезд</span>
+                    <strong id="paymentCheckout">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Гости</span>
+                    <strong id="paymentGuests">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Ночей</span>
+                    <strong id="paymentNights">—</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <!-- TRANSFER DETAILS -->
+
+                <div class="summary-row">
+                    <span>Трансфер</span>
+
+                    <strong id="paymentTransfer">
+                        Без трансфера
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Стоимость трансфера</span>
+
+                    <strong id="paymentTransferPrice">
+                        0 ₸
+                    </strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <!-- TOTAL -->
+
+                <div class="summary-total">
+
+                    <span>К оплате</span>
+
+                    <strong id="paymentTotal">
+                        —
+                    </strong>
+
+                </div>
+
+                <p class="demo-payment-note">
+                    Итоговая сумма включает проживание
+                    и выбранный трансфер.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="../index.html" class="logo">
+            qonaq<span>.</span>
+        </a>
+
+        <p>
+            Открывай Казахстан. Создавай свои истории.
+        </p>
+
+        <span>
+            © 2026 Qonaq. All rights reserved.
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="../js/qonaq-effects.js"></script>
+<script src="../js/payment.js"></script>
+
+</body>
+</html>

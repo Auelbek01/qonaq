@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование — Qonaq</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="payment-dark-page">
+
+<header class="header">
+    <div class="container nav">
+        <a href="../index.html" class="logo">qonaq<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Главная</a>
+            <a href="hotels.html">Отели</a>
+            <a href="../index.html#destinations">Направления</a>
+            <a href="../index.html#about">О нас</a>
+        </nav>
+
+        <a href="hotels.html" class="btn btn-outline">К отелям</a>
+    </div>
+</header>
+
+<main class="booking-page">
+
+    <div class="booking-container">
+
+        <a href="hotels.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Вернуться к отелям
+        </a>
+
+        <div class="booking-heading">
+            <span class="section-label">ПОСЛЕДНИЙ ШАГ</span>
+            <h1>Завершите бронирование.</h1>
+            <p>Заполните контактные данные, чтобы оформить заявку.</p>
+        </div>
+
+        <div class="booking-page-layout">
+
+            <section class="booking-form-card">
+
+                <h2>Контактная информация</h2>
+                <p class="booking-subtitle">
+                    Укажите данные гостя, на которого оформляется бронь.
+                </p>
+
+                <form id="bookingForm">
+
+                    <div class="booking-form-grid">
+
+                        <div class="form-field">
+                            <label for="firstName">Имя *</label>
+                            <input
+                                type="text"
+                                id="firstName"
+                                placeholder="Ваше имя"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="lastName">Фамилия *</label>
+                            <input
+                                type="text"
+                                id="lastName"
+                                placeholder="Ваша фамилия"
+                                autocomplete="family-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phoneCountry">Страна *</label>
+
+                            <select id="phoneCountry" required>
+                                <option value="+7" data-country="KZ" selected>🇰🇿 Казахстан (+7)</option>
+                                <option value="+7" data-country="RU">🇷🇺 Россия (+7)</option>
+                                <option value="+1" data-country="US">🇺🇸 США (+1)</option>
+                                <option value="+44" data-country="GB">🇬🇧 Великобритания (+44)</option>
+                                <option value="+90" data-country="TR">🇹🇷 Турция (+90)</option>
+                                <option value="+998" data-country="UZ">🇺🇿 Узбекистан (+998)</option>
+                                <option value="+996" data-country="KG">🇰🇬 Кыргызстан (+996)</option>
+                                <option value="+49" data-country="DE">🇩🇪 Германия (+49)</option>
+                                <option value="+33" data-country="FR">🇫🇷 Франция (+33)</option>
+                                <option value="+86" data-country="CN">🇨🇳 Китай (+86)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Номер телефона *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="+7(707)456-12-34"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="example@mail.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="transfer-section">
+                        <h2>Трансфер</h2>
+
+                        <p class="booking-subtitle">
+                            Выберите транспорт и класс обслуживания.
+                            Трансфер оплачивается один раз за поездку.
+                        </p>
+
+                        <div class="booking-form-grid">
+
+                            <div class="form-field">
+                                <label for="transferVehicle">Тип транспорта</label>
+                                <select id="transferVehicle">
+                                    <option value="none">Без трансфера</option>
+                                    <option value="car">Легковой автомобиль</option>
+                                    <option value="minibus">Микроавтобус</option>
+                                    <option value="bus">Автобус</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="transferClass">Класс обслуживания</label>
+                                <select id="transferClass" disabled>
+                                    <option value="economy">Эконом</option>
+                                    <option value="comfort">Комфорт</option>
+                                    <option value="business">Бизнес</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="transfer-info">
+                            <div>
+                                <span>Вместимость</span>
+                                <strong id="transferCapacity">Не выбран</strong>
+                            </div>
+
+                            <div>
+                                <span>Стоимость трансфера</span>
+                                <strong id="transferPrice">0 ₸</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SPECIAL REQUESTS -->
+
+                    <div class="form-field booking-special-field">
+                        <label for="specialRequests">
+                            <i class="fa-regular fa-comment-dots"></i>
+                            Особые пожелания
+                            <span class="optional-label">НЕОБЯЗАТЕЛЬНО</span>
+                        </label>
+
+                        <textarea
+                            id="specialRequests"
+                            rows="4"
+                            placeholder="Например, ранний заезд, дополнительная кровать или особые пожелания..."
+                        ></textarea>
+
+                        <span class="field-hint">
+                            Сообщите нам о деталях, которые сделают ваше пребывание комфортнее.
+                        </span>
+                    </div>
+
+                    <!-- SECURITY PANEL -->
+
+                    <div class="booking-policy">
+                        <div class="policy-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="policy-content">
+                            <strong>Ваши данные под защитой</strong>
+
+                            <p>
+                                Контактная информация используется только
+                                для демонстрации процесса оформления бронирования.
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-check policy-check"></i>
+                    </div>
+
+                    <!-- CONSENT -->
+
+                    <label class="booking-consent" for="consent">
+                        <input
+                            type="checkbox"
+                            id="consent"
+                            required
+                        >
+
+                        <span class="custom-checkbox">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span class="consent-text">
+                            Я подтверждаю правильность указанных данных
+                            и согласен с условиями демонстрационного бронирования.
+                        </span>
+                    </label>
+
+                    <!-- CONFIRM BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary confirm-booking"
+                    >
+                        <span>Подтвердить бронирование</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- DEMO NOTICE -->
+
+                    <div class="demo-payment-note">
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <span>
+                            Демонстрационная версия Qonaq.
+                            Реальное бронирование и списание денежных средств
+                            не выполняются.
+                        </span>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- BOOKING SUMMARY -->
+
+            <aside class="booking-summary">
+
+                <span class="section-label">ВАШ ЗАКАЗ</span>
+
+                <div class="summary-hotel">
+                    <img id="summaryImage" src="" alt="Отель">
+
+                    <div>
+                        <h3 id="summaryHotel">Загрузка...</h3>
+                        <p id="summaryCity"></p>
+                        <span id="summaryRating"></span>
+                    </div>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Заезд</span>
+                    <strong id="summaryCheckin">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Выезд</span>
+                    <strong id="summaryCheckout">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Гости</span>
+                    <strong id="summaryGuests">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Ночей</span>
+                    <strong id="summaryNights">—</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Стоимость проживания</span>
+                    <strong id="summaryBase">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Трансфер</span>
+                    <strong id="summaryTransfer">0 ₸</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Итого к оплате</span>
+                    <strong id="summaryTotal">—</strong>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="../index.html" class="logo">qonaq<span>.</span></a>
+        <p>Открывай Казахстан. Создавай свои истории.</p>
+        <span>© 2026 Qonaq. All rights reserved.</span>
+    </div>
+</footer>
+
+<script src="../js/qonaq-effects.js"></script>
+<script src="../js/hotel-data.js"></script>
+<script src="../js/phone.js"></script>
+<script src="../js/booking.js"></script>
+
+</body>
+</html>

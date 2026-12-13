@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вход и регистрация — Qonaq</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="qonaq-auth-page">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container nav">
+
+            <a href="../index.html" class="logo">
+                qonaq<span>.</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="../index.html">Главная</a>
+                <a href="hotels.html">Отели</a>
+                <a href="../index.html#destinations">Направления</a>
+                <a href="account.html">Мой аккаунт</a>
+            </nav>
+
+            <a href="hotels.html" class="btn btn-outline">
+                Все отели
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- AUTHENTICATION -->
+
+    <main class="auth-page">
+
+        <section class="auth-card">
+
+            <!-- Back link -->
+
+            <a href="../index.html" class="auth-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                На главную
+            </a>
+
+
+            <!-- Brand -->
+
+            <div class="auth-brand">
+                qonaq<span>.</span>
+            </div>
+
+
+            <!-- Heading -->
+
+            <span class="section-label" id="authLabel">
+                ДОБРО ПОЖАЛОВАТЬ
+            </span>
+
+            <h1 id="authTitle">
+                С возвращением.
+            </h1>
+
+            <p class="auth-description" id="authDescription">
+                Войдите в свой аккаунт, чтобы продолжить путешествие.
+            </p>
+
+
+            <!-- Login / Register tabs -->
+
+            <div class="auth-tabs">
+
+                <button
+                    type="button"
+                    class="auth-tab active"
+                    id="loginTab"
+                >
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Войти
+                </button>
+
+                <button
+                    type="button"
+                    class="auth-tab"
+                    id="registerTab"
+                >
+                    <i class="fa-solid fa-user-plus"></i>
+                    Регистрация
+                </button>
+
+            </div>
+
+
+            <!-- AUTH FORM -->
+
+            <form id="authForm" autocomplete="on">
+
+                <!-- First name -->
+
+                <div class="auth-field" id="firstNameField" hidden>
+
+                    <label for="authFirstName">
+                        Имя
+                    </label>
+
+                    <input
+                        type="text"
+                        id="authFirstName"
+                        name="given-name"
+                        placeholder="Ваше имя"
+                        autocomplete="given-name"
+                    >
+
+                </div>
+
+
+                <!-- Last name -->
+
+                <div class="auth-field" id="lastNameField" hidden>
+
+                    <label for="authLastName">
+                        Фамилия
+                    </label>
+
+                    <input
+                        type="text"
+                        id="authLastName"
+                        name="family-name"
+                        placeholder="Ваша фамилия"
+                        autocomplete="family-name"
+                    >
+
+                </div>
+
+
+                <!-- COUNTRY SELECTOR -->
+
+                <div class="auth-field" id="phoneField">
+
+                    <label for="authPhoneCountry">
+                        Страна
+                    </label>
+
+                    <div class="qonaq-country-picker" id="qonaqCountryPicker">
+
+                        <button
+                            type="button"
+                            class="qonaq-country-trigger"
+                            id="qonaqCountryTrigger"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                        >
+                            <span id="qonaqCountrySelected">
+                                🇰🇿 Казахстан (+7)
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+
+                        <div class="qonaq-country-menu" id="qonaqCountryMenu" hidden>
+
+                            <div class="qonaq-country-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="qonaqCountrySearch"
+                                    placeholder="Поиск страны..."
+                                    autocomplete="off"
+                                >
+                            </div>
+
+                            <div
+                                class="qonaq-country-options"
+                                id="qonaqCountryOptions"
+                                role="listbox"
+                                aria-label="Выберите страну"
+                            ></div>
+
+                            <p
+                                class="qonaq-country-empty"
+                                id="qonaqCountryEmpty"
+                                hidden
+                            >
+                                Страна не найдена
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Исходный select сохраняем для phone.js и auth.js -->
+
+                    <select
+                        id="authPhoneCountry"
+                        name="country-code"
+                        class="qonaq-country-native"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    >
+
+                        <option value="+7" data-country="KZ" selected>
+                            🇰🇿 Казахстан (+7)
+                        </option>
+
+                        <option value="+7" data-country="RU">
+                            🇷🇺 Россия (+7)
+                        </option>
+
+                        <option value="+1" data-country="US">
+                            🇺🇸 США (+1)
+                        </option>
+
+                        <option value="+44" data-country="GB">
+                            🇬🇧 Великобритания (+44)
+                        </option>
+
+                        <option value="+90" data-country="TR">
+                            🇹🇷 Турция (+90)
+                        </option>
+
+                        <option value="+998" data-country="UZ">
+                            🇺🇿 Узбекистан (+998)
+                        </option>
+
+                        <option value="+996" data-country="KG">
+                            🇰🇬 Кыргызстан (+996)
+                        </option>
+
+                        <option value="+49" data-country="DE">
+                            🇩🇪 Германия (+49)
+                        </option>
+
+                        <option value="+33" data-country="FR">
+                            🇫🇷 Франция (+33)
+                        </option>
+
+                        <option value="+86" data-country="CN">
+                            🇨🇳 Китай (+86)
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Phone -->
+
+                <div class="auth-field" id="authPhoneField" hidden>
+
+                    <label for="authPhone">
+                        Номер телефона
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="authPhone"
+                        name="tel"
+                        placeholder="+7(707)456-12-34"
+                        autocomplete="tel"
+                        inputmode="numeric"
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="auth-field">
+
+                    <label for="authEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="authEmail"
+                        name="email"
+                        placeholder="example@mail.com"
+                        autocomplete="email"
+                        autocapitalize="none"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="auth-field">
+
+                    <label for="authPassword">
+                        Пароль
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="authPassword"
+                            name="password"
+                            placeholder="Введите пароль"
+                            minlength="8"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Показать пароль"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm password -->
+
+                <div class="auth-field" id="confirmPasswordField" hidden>
+
+                    <label for="authConfirmPassword">
+                        Повторите пароль
+                    </label>
+
+                    <input
+                        type="password"
+                        id="authConfirmPassword"
+                        name="confirm-password"
+                        placeholder="Повторите пароль"
+                        minlength="8"
+                        autocomplete="new-password"
+                    >
+
+                </div>
+
+
+                <!-- Messages -->
+
+                <p
+                    class="auth-message"
+                    id="authMessage"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary auth-submit"
+                    id="authSubmit"
+                >
+                    <span>Войти</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <!-- Terms -->
+
+            <p class="auth-terms">
+                Продолжая, вы соглашаетесь с демонстрационными
+                условиями использования Qonaq.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer qonaq-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="../index.html" class="logo">
+                        qonaq<span>.</span>
+                    </a>
+
+                    <p>
+                        Открывай Казахстан. Создавай свои истории.
+                        Планируй путешествия вместе с Qonaq.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>О компании</h3>
+
+                    <p>Qonaq</p>
+                    <p>Команда разработчиков Qonaq</p>
+                    <p>Год основания: 2026</p>
+                    <p>Алматы, Казахстан</p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Контакты</h3>
+
+                    <a href="tel:+77711111177">
+                        <i class="fa-solid fa-phone"></i>
+                        +7 771 111 11 77
+                    </a>
+
+                    <a href="mailto:qonaq@qonaq.kz">
+                        <i class="fa-solid fa-envelope"></i>
+                        qonaq@qonaq.kz
+                    </a>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Алматы, Казахстан
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Qonaq. Все права защищены.
+                </p>
+
+                <span>
+                    Создано командой разработчиков Qonaq.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/qonaq-effects.js"></script>
+    <script src="../js/phone.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/country-picker.js"></script>
+
+</body>
+</html>

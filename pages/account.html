@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Личный кабинет — Qonaq</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="account-premium-page">
+
+<!-- HEADER -->
+
+<header class="header account-premium-header">
+    <div class="container nav">
+
+        <a href="../index.html" class="logo">
+            qonaq<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Главная</a>
+            <a href="hotels.html">Отели</a>
+            <a href="../index.html#destinations">Направления</a>
+            <a href="account.html" class="active">Мой аккаунт</a>
+        </nav>
+
+        <a href="hotels.html" class="btn btn-outline">
+            <i class="fa-solid fa-compass"></i>
+            Найти отель
+        </a>
+
+    </div>
+</header>
+
+
+<!-- MAIN -->
+
+<main class="account-page account-premium">
+
+    <div class="account-container">
+
+        <!-- WELCOME -->
+
+        <section class="premium-welcome">
+
+            <div class="premium-welcome-content">
+
+                <span class="premium-eyebrow">
+                    <i class="fa-solid fa-gem"></i>
+                    QONAQ MEMBERSHIP
+                </span>
+
+                <h1>
+                    Ваши путешествия.<br>
+                    <span>Ваша история.</span>
+                </h1>
+
+                <p>
+                    Всё, что важно для вашего отдыха,
+                    теперь собрано в одном месте.
+                </p>
+
+                <a href="hotels.html" class="btn btn-primary">
+                    Открыть коллекцию
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="welcome-decoration">
+                <i class="fa-solid fa-compass"></i>
+                <span>
+                    DISCOVER<br>
+                    KAZAKHSTAN
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="profile-card premium-profile-card">
+
+            <div class="profile-avatar-wrapper">
+
+                <div class="profile-avatar premium-avatar" id="profileAvatar">
+                    <span id="profileAvatarInitial">A</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="avatar-upload-button"
+                    id="avatarUploadButton"
+                    aria-label="Изменить фотографию профиля"
+                    title="Изменить фотографию"
+                >
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+
+                <input
+                    type="file"
+                    id="avatarFileInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+            </div>
+
+            <div class="profile-information">
+
+                <span class="premium-section-label">
+                    ВАШ ПРОФИЛЬ
+                </span>
+
+                <h2 id="profileName">
+                    Гость Qonaq
+                </h2>
+
+                <p id="profileEmail">
+                    Заполните данные при бронировании
+                </p>
+
+            </div>
+
+            <div class="profile-status premium-profile-status">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Аккаунт активен</span>
+            </div>
+
+            <button
+                type="button"
+                class="profile-edit-btn"
+                id="editProfileBtn"
+            >
+                <i class="fa-solid fa-pen"></i>
+                Редактировать профиль
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="account-stats premium-stats">
+
+            <div class="stat-card premium-stat-card">
+
+                <div class="premium-stat-icon">
+                    <i class="fa-solid fa-suitcase-rolling"></i>
+                </div>
+
+                <span>Всего бронирований</span>
+
+                <strong id="totalBookings">0</strong>
+
+                <small>Ваши заказы</small>
+
+            </div>
+
+
+            <div class="stat-card premium-stat-card">
+
+                <div class="premium-stat-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <span>Общая стоимость заказов</span>
+
+                <strong id="totalSpent">0 ₸</strong>
+
+                <small>Сумма сохранённых заказов</small>
+
+            </div>
+
+
+            <div class="stat-card premium-stat-card">
+
+                <div class="premium-stat-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+
+                <span>Посещённые направления</span>
+
+                <strong id="totalCities">0</strong>
+
+                <small>Города в истории заказов</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAVORITES -->
+
+        <section class="account-section premium-account-section">
+
+            <div class="account-section-heading premium-section-heading">
+
+                <div>
+
+                    <span class="premium-section-label">
+                        ВАША КОЛЛЕКЦИЯ
+                    </span>
+
+                    <h2>Избранные отели</h2>
+
+                    <p>
+                        Места, которые вы сохранили для будущих поездок.
+                    </p>
+
+                </div>
+
+                <a href="hotels.html" class="text-link premium-text-link">
+                    Найти ещё
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div id="favoritesList" class="favorites-list"></div>
+
+        </section>
+
+
+        <!-- BOOKINGS -->
+
+        <section class="account-section premium-account-section">
+
+            <div class="account-section-heading premium-section-heading">
+
+                <div>
+
+                    <span class="premium-section-label">
+                        ВАШИ ПУТЕШЕСТВИЯ
+                    </span>
+
+                    <h2>Мои бронирования</h2>
+
+                    <p>
+                        История ваших заказов и деталей проживания.
+                    </p>
+
+                </div>
+
+                <a href="hotels.html" class="text-link premium-text-link">
+                    Найти отель
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div id="bookingsList" class="bookings-list"></div>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="account-section premium-account-section">
+
+            <div class="account-section-heading premium-section-heading">
+
+                <div>
+
+                    <span class="premium-section-label">
+                        ЛИЧНАЯ ИНФОРМАЦИЯ
+                    </span>
+
+                    <h2>Мои данные</h2>
+
+                    <p>
+                        Контактная информация вашего аккаунта.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="personal-data-card premium-personal-card">
+
+                <div class="personal-data-row">
+
+                    <div class="premium-data-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span>Имя и фамилия</span>
+
+                    <strong id="userFullName">—</strong>
+
+                </div>
+
+
+                <div class="personal-data-row">
+
+                    <div class="premium-data-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <span>Email</span>
+
+                    <strong id="userEmail">—</strong>
+
+                </div>
+
+
+                <div class="personal-data-row">
+
+                    <div class="premium-data-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <span>Телефон</span>
+
+                    <strong id="userPhone">—</strong>
+
+                </div>
+
+            </div>
+
+            <div class="account-disclaimer premium-disclaimer">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+                    Демонстрационный личный кабинет. Данные хранятся
+                    локально в браузере и не синхронизируются между устройствами.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="profile-modal" id="profileModal">
+
+    <div class="profile-modal-content">
+
+        <button
+            type="button"
+            class="profile-modal-close"
+            id="closeProfileModal"
+            aria-label="Закрыть"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <span class="premium-section-label">
+            QONAQ PROFILE
+        </span>
+
+        <h2>Редактирование профиля</h2>
+
+        <p>
+            Обновите личную информацию вашего аккаунта.
+        </p>
+
+        <form id="profileEditForm">
+
+            <label for="editFirstName">
+                Имя
+            </label>
+
+            <input
+                type="text"
+                id="editFirstName"
+                placeholder="Введите имя"
+                maxlength="40"
+                required
+            >
+
+            <label for="editLastName">
+                Фамилия
+            </label>
+
+            <input
+                type="text"
+                id="editLastName"
+                placeholder="Введите фамилию"
+                maxlength="40"
+                required
+            >
+
+            <label for="editPhone">
+                Номер телефона
+            </label>
+
+            <input
+                type="tel"
+                id="editPhone"
+                placeholder="+7 (777) 123-45-67"
+                maxlength="20"
+                required
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary profile-save-btn"
+            >
+                <i class="fa-solid fa-check"></i>
+                Сохранить изменения
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="footer account-premium-footer">
+
+    <div class="container footer-content">
+
+        <a href="../index.html" class="logo">
+            qonaq<span>.</span>
+        </a>
+
+        <p>
+            Открывай Казахстан. Создавай свои истории.
+        </p>
+
+        <span>
+            © 2026 Qonaq. All rights reserved.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- SCRIPTS -->
+
+<script src="../js/qonaq-effects.js"></script>
+<script src="../js/account.js"></script>
+
+</body>
+</html>

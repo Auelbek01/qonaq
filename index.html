@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Qonaq — находи уникальные места для отдыха, бронируй отели и открывай Казахстан."
+    >
+
+    <title>Qonaq — Discover Kazakhstan</title>
+
+    <!-- MAIN CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+</head>
+
+
+<body class="home-page">
+
+
+    <!-- ======================================
+         HEADER
+    ======================================= -->
+
+    <header class="header">
+
+        <div class="container nav">
+
+            <a href="index.html" class="logo">
+                qonaq<span>.</span>
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Главная
+                </a>
+
+                <a href="pages/hotels.html">
+                    Отели
+                </a>
+
+                <a href="#destinations">
+                    Направления
+                </a>
+
+                <a href="#about">
+                    О нас
+                </a>
+
+                <a href="pages/account.html">
+                    Мой аккаунт
+                </a>
+
+            </nav>
+
+
+            <a href="pages/login.html" class="btn btn-outline">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Войти
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ======================================
+         MAIN
+    ======================================= -->
+
+    <main>
+
+
+        <!-- ======================================
+             HERO SECTION
+        ======================================= -->
+
+        <section class="hero">
+
+            <div class="hero-content container">
+
+                <span class="hero-label">
+                    ОТКРОЙ КРАСОТУ КАЗАХСТАНА
+                </span>
+
+
+                <h1>
+                    Твоё следующее<br>
+                    путешествие <em>начинается здесь.</em>
+                </h1>
+
+
+                <p>
+                    Находи уникальные места для отдыха,
+                    бронируй отели и открывай Казахстан
+                    вместе с Qonaq.
+                </p>
+
+
+                <a href="#destinations" class="btn btn-primary">
+
+                    Исследовать
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             SEARCH SECTION
+        ======================================= -->
+
+        <section class="search-section container">
+
+            <div class="search-box">
+
+
+                <!-- DESTINATION -->
+
+                <div class="search-field">
+
+                    <label for="destination">
+                        Куда направляемся?
+                    </label>
+
+                    <input
+                        type="search"
+                        id="destination"
+                        name="travel-destination"
+                        placeholder="Город или направление"
+                        autocomplete="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                    >
+
+                </div>
+
+
+
+                <!-- CHECK-IN DATE -->
+
+                <div class="search-field home-date-field">
+
+                    <label for="checkin">
+                        Заезд
+                    </label>
+
+                    <button
+                        type="button"
+                        class="home-date-trigger"
+                        id="homeCheckinTrigger"
+                        aria-label="Выбрать дату заезда"
+                        aria-haspopup="dialog"
+                    >
+
+                        <span id="homeCheckinText">
+                            ДД.ММ.ГГГГ
+                        </span>
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                    </button>
+
+                    <input
+                        type="hidden"
+                        id="checkin"
+                        name="checkin"
+                    >
+
+                </div>
+
+
+
+                <!-- CHECK-OUT DATE -->
+
+                <div class="search-field home-date-field">
+
+                    <label for="checkout">
+                        Выезд
+                    </label>
+
+                    <button
+                        type="button"
+                        class="home-date-trigger"
+                        id="homeCheckoutTrigger"
+                        aria-label="Выбрать дату выезда"
+                        aria-haspopup="dialog"
+                    >
+
+                        <span id="homeCheckoutText">
+                            ДД.ММ.ГГГГ
+                        </span>
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                    </button>
+
+                    <input
+                        type="hidden"
+                        id="checkout"
+                        name="checkout"
+                    >
+
+                </div>
+
+
+
+                <!-- GUESTS -->
+
+                <div class="search-field">
+
+                    <label for="guests">
+                        Гости
+                    </label>
+
+                    <select id="guests" name="guests">
+
+                        <option value="1">
+                            1 гость
+                        </option>
+
+                        <option value="2" selected>
+                            2 гостя
+                        </option>
+
+                        <option value="3">
+                            3 гостя
+                        </option>
+
+                        <option value="4">
+                            4 гостя
+                        </option>
+
+                        <option value="5">
+                            5+ гостей
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- SEARCH BUTTON -->
+
+                <button
+                    class="btn btn-primary search-button"
+                    id="searchButton"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Найти
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             INTRO SECTION
+        ======================================= -->
+
+        <section class="intro container" id="about">
+
+            <div>
+
+                <span class="section-label">
+                    ПУТЕШЕСТВУЙ ПО-СВОЕМУ
+                </span>
+
+
+                <h2>
+                    Казахстан ближе,<br>
+                    чем ты думаешь.
+                </h2>
+
+            </div>
+
+
+            <p>
+                От горных пейзажей Алматы до спокойных
+                берегов Бурабая — выбирай место,
+                которое станет частью твоей истории.
+            </p>
+
+        </section>
+
+
+
+        <!-- ======================================
+             POPULAR DESTINATIONS
+        ======================================= -->
+
+        <section class="destinations container" id="destinations">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ
+                    </span>
+
+                    <h2>
+                        Куда отправимся?
+                    </h2>
+
+                </div>
+
+
+                <a href="pages/hotels.html" class="text-link">
+
+                    Все направления
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <div class="destination-grid">
+
+
+                <!-- ALMATY -->
+
+                <a
+                    href="pages/hotels.html?city=Алматы"
+                    class="destination-card"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+                        alt="Горы Алматы"
+                        loading="lazy"
+                    >
+
+                    <div class="destination-info">
+
+                        <span>
+                            ГОРЫ И ПРИРОДА
+                        </span>
+
+                        <h3>
+                            Алматы
+                        </h3>
+
+                        <p>
+                            Вдохновение среди гор
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- BURABAY -->
+
+                <a
+                    href="pages/hotels.html?city=Бурабай"
+                    class="destination-card"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+                        alt="Озеро Бурабай"
+                        loading="lazy"
+                    >
+
+                    <div class="destination-info">
+
+                        <span>
+                            ОТДЫХ У ВОДЫ
+                        </span>
+
+                        <h3>
+                            Бурабай
+                        </h3>
+
+                        <p>
+                            Тишина и перезагрузка
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- ASTANA -->
+
+                <a
+                    href="pages/hotels.html?city=Астана"
+                    class="destination-card"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=900"
+                        alt="Астана"
+                        loading="lazy"
+                    >
+
+                    <div class="destination-info">
+
+                        <span>
+                            ГОРОДСКОЙ ОТДЫХ
+                        </span>
+
+                        <h3>
+                            Астана
+                        </h3>
+
+                        <p>
+                            Современный ритм столицы
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             WHY QONAQ
+        ======================================= -->
+
+        <section class="why-section">
+
+            <div class="container">
+
+                <span class="section-label">
+                    ПОЧЕМУ QONAQ
+                </span>
+
+
+                <h2>
+                    Больше, чем просто бронирование.
+                </h2>
+
+
+                <div class="features-grid">
+
+
+                    <!-- FEATURE 1 -->
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <h3>
+                            Уникальные места
+                        </h3>
+
+                        <p>
+                            От уютных гостевых домов
+                            до премиальных отелей.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- FEATURE 2 -->
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <h3>
+                            Удобно и надёжно
+                        </h3>
+
+                        <p>
+                            Вся необходимая информация
+                            о проживании в одном месте.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- FEATURE 3 -->
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-mountain-sun"></i>
+
+                        <h3>
+                            Открой Казахстан
+                        </h3>
+
+                        <p>
+                            Находи новые направления
+                            и планируй путешествия.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer class="footer qonaq-footer">
+
+        <div class="container">
+
+
+            <div class="footer-main">
+
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="logo">
+                        qonaq<span>.</span>
+                    </a>
+
+                    <p>
+                        Открывай Казахстан. Создавай свои истории.
+                        Планируй путешествия вместе с Qonaq.
+                    </p>
+
+                </div>
+
+
+
+                <!-- COMPANY -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        О компании
+                    </h3>
+
+                    <p>
+                        Qonaq
+                    </p>
+
+                    <p>
+                        Команда разработчиков Qonaq
+                    </p>
+
+                    <p>
+                        Год основания: 2026
+                    </p>
+
+                    <p>
+                        Алматы, Казахстан
+                    </p>
+
+                </div>
+
+
+
+                <!-- CONTACTS -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        Контакты
+                    </h3>
+
+
+                    <a href="tel:+77711111177">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +7 771 111 11 77
+
+                    </a>
+
+
+                    <a href="mailto:qonaq@qonaq.kz">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        qonaq@qonaq.kz
+
+                    </a>
+
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Алматы, Казахстан
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Qonaq. Все права защищены.
+                </p>
+
+                <span>
+                    Создано командой разработчиков Qonaq.
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ======================================
+         AUTH MODAL
+    ======================================= -->
+
+    <div class="modal" id="authModal">
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="closeAuth"
+                type="button"
+                aria-label="Закрыть"
+            >
+                &times;
+            </button>
+
+
+            <h2>
+                Добро пожаловать в Qonaq
+            </h2>
+
+
+            <p>
+                Войдите, чтобы продолжить путешествие.
+            </p>
+
+
+            <input
+                type="email"
+                placeholder="Ваш email"
+            >
+
+
+            <input
+                type="password"
+                placeholder="Пароль"
+            >
+
+
+            <button class="btn btn-primary" type="button">
+                Войти
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <!-- Visual effects -->
+    <script src="js/qonaq-effects.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/home-date-picker.js"></script>
+    <script src="js/home-guests-picker.js"></script>
+
+
+</body>
+</html>
